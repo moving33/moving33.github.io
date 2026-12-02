@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="16개 수집 노드, C NetFlow 오픈소스 파서 수정 및 Linux·HDFS 튜닝으로 초당 40~50만 건 트래픽 처리 사례">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="초당 40~50만 건 통신망 트래픽 관제 파이프라인 · JaeSik Oh">
+  <meta property="og:description" content="16노드 초당 40~50만 건 NetFlow 트래픽 수집 · C 파서 직접 수정 · Linux/HDFS 튜닝 아키텍처">
+  <meta property="og:image" content="../assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>초당 40~50만 건 통신망 트래픽 관제 파이프라인 · JaeSik Oh</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>
+    (function(){try{var t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">JaeSik Oh</span>
+        <span class="brand-role">오재식 · Systems &amp; M&amp;S Engineer</span>
+      </a>
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="../index.html#cases" aria-current="page">대표 사례</a>
+        <a href="../index.html#publications">논문·R&amp;D</a>
+        <a href="../index.html#career">경력·학력</a>
+        <a href="../archive.html">전체 프로젝트</a>
+        <a class="nav-cta" href="../index.html#contact">연락하기</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span data-theme-label>다크</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">홈</a> <span>/</span> <a href="../index.html#cases">대표 사례</a> <span>/</span> <span>02</span></p>
+        <div class="case-hero-grid">
+          <div>
+            <p class="case-eyebrow">대용량 통신망 트래픽 관제 · 저수준 C 커스터마이징 &amp; HDFS 튜닝</p>
+            <h1>초당 40~50만 건 통신망 트래픽 관제 파이프라인</h1>
+            <p class="case-hero-lead">
+              서버 1대당 초당 2~3만 건, 총 16대 수집 노드에서 쏟아지는 대규모 NetFlow 트래픽을 지연 없이 적재·조회하기 위해
+              C 기반 NetFlow 오픈소스 파싱부를 직접 수정하고, Linux 임시 스토리지와 HDFS 파라미터를 하드웨어 사양에 맞춰 튜닝했습니다.
+            </p>
+          </div>
+          <dl class="meta-table">
+            <div><dt>참여 연도</dt><dd>2018 – 2020 <span style="color: var(--ink-muted); font-weight: 400;">(FlowNMS · IX 정산 확장)</span></dd></div>
+            <div><dt>처리 규모</dt><dd>서버당 2~3만 건/초 × 16대 (총 초당 40~50만 건)</dd></div>
+            <div><dt>기술 스택</dt><dd>C (NetFlow 오픈소스) · Linux · HDFS · Apache Impala · Java · Spring MVC</dd></div>
+            <div><dt>확장 과제</dt><dd>IX 트래픽 정산 시스템 데이터 흐름도·테이블 설계·HDFS 구축</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="arch-section" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="arch-frame">
+          <div class="arch-frame-head">
+            <strong id="arch-title">대용량 트래픽 수집·파싱·분산 저장 아키텍처 (High-Throughput Flow Pipeline)</strong>
+            <span class="mono">16 Collectors (400K–500K/s) → Custom C Parser → Tuned HDFS → Impala</span>
+          </div>
+          <svg viewBox="0 0 980 260" role="img" aria-label="16대 수집 서버에서 초당 40~50만 건 유입되는 NetFlow 데이터를 C 오픈소스 수정 파서, Linux 임시 스토리지 최적화, HDFS 파라미터 튜닝, Impala 관제 웹 및 IX 정산 시스템으로 연결하는 구성도">
+            <defs>
+              <marker id="tr-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="svg-marker" d="M 0 1.5 L 8.5 5 L 0 8.5 z"/>
+              </marker>
+            </defs>
+
+            <rect class="svg-node" x="14" y="36" width="188" height="188" rx="10"/>
+            <text class="svg-muted" x="30" y="62" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">01 · Ingest Cluster</text>
+            <text class="svg-title" x="108" y="96" text-anchor="middle" font-size="14" font-weight="800">16대 수집 서버</text>
+            <text class="svg-accent" x="108" y="120" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2" font-weight="700">2~3만 건/s × 16</text>
+            <text class="svg-body" x="108" y="142" text-anchor="middle" font-size="11.2">총 초당 40~50만 건</text>
+            <rect class="svg-subbox" x="34" y="160" width="148" height="44" rx="6"/>
+            <text class="svg-body" x="108" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8">분 단위 .nfcapd 생성</text>
+            <text class="svg-muted" x="108" y="196" text-anchor="middle" font-size="9.5">NetFlow Raw Dump</text>
+
+            <line class="svg-edge" x1="202" y1="130" x2="238" y2="130" marker-end="url(#tr-arr)"/>
+
+            <rect class="svg-node-accent" x="244" y="36" width="216" height="188" rx="10"/>
+            <text class="svg-accent" x="260" y="62" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">02 · Custom C Parser</text>
+            <text class="svg-title-accent" x="352" y="96" text-anchor="middle" font-size="14" font-weight="800">NetFlow C 오픈소스 수정</text>
+            <text class="svg-body" x="352" y="120" text-anchor="middle" font-size="11.2">파싱 로직 직접 분석·커스터마이징</text>
+            <text class="svg-body" x="352" y="140" text-anchor="middle" font-size="11.2">필요 필드 추출 및 CSV 고속 변환</text>
+            <rect class="svg-subbox-accent" x="264" y="160" width="176" height="44" rx="6"/>
+            <text class="svg-accent" x="352" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8">Linux 임시 스토리지 최적화</text>
+            <text class="svg-muted" x="352" y="196" text-anchor="middle" font-size="9.5">디스크 I/O 병목 완화</text>
+
+            <line class="svg-edge" x1="460" y1="130" x2="496" y2="130" marker-end="url(#tr-arr)"/>
+
+            <rect class="svg-node" x="502" y="36" width="214" height="188" rx="10"/>
+            <text class="svg-muted" x="518" y="62" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">03 · Distributed Storage</text>
+            <text class="svg-title" x="609" y="96" text-anchor="middle" font-size="14" font-weight="800">HDFS 분산 저장소</text>
+            <text class="svg-body" x="609" y="120" text-anchor="middle" font-size="11.2">가용 하드웨어 기반 파라미터 튜닝</text>
+            <text class="svg-body" x="609" y="140" text-anchor="middle" font-size="11.2">대량 파일 적재·저장 효율 확보</text>
+            <rect class="svg-subbox" x="522" y="160" width="174" height="44" rx="6"/>
+            <text class="svg-title" x="609" y="180" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8">Apache Impala 연동</text>
+            <text class="svg-muted" x="609" y="196" text-anchor="middle" font-size="9.5">대규모 집계·통계 쿼리</text>
+
+            <path class="svg-edge" d="M 716 110 L 752 80" marker-end="url(#tr-arr)"/>
+            <path class="svg-edge" d="M 716 150 L 752 180" marker-end="url(#tr-arr)"/>
+
+            <rect class="svg-node" x="758" y="36" width="206" height="84" rx="10"/>
+            <text class="svg-muted" x="774" y="60" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">04-A · Flow NMS Web</text>
+            <text class="svg-title" x="774" y="84" font-size="13" font-weight="750">통신망 트래픽 관제</text>
+            <text class="svg-body" x="774" y="104" font-size="10.5">장비별 수집 현황 · 0건 탐지 · 통계</text>
+
+            <rect class="svg-node" x="758" y="140" width="206" height="84" rx="10"/>
+            <text class="svg-muted" x="774" y="164" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">04-B · IX Settlement</text>
+            <text class="svg-title" x="774" y="188" font-size="13" font-weight="750">IX 트래픽 정산 시스템</text>
+            <text class="svg-body" x="774" y="208" font-size="10.5">정산 흐름도 · 테이블 명세 · 가공</text>
+          </svg>
+        </div>
+        <p class="arch-caption">* 통신망 트래픽 관제(FlowNMS) 및 후속 IX 트래픽 정산 시스템의 실제 처리 흐름을 기술 스택 중심으로 정리한 구성도입니다.</p>
+      </div>
+    </section>
+
+    <section class="detail-body">
+      <div class="wrap">
+        <div class="detail-layout">
+          <article class="detail-article">
+            <section class="detail-block">
+              <h2><span class="num">01</span> 배경과 데이터 규모</h2>
+              <p>
+                대규모 통신망 장비에서 유입되는 NetFlow 트래픽은 <strong>수집 서버 1대당 초당 2~3만 건, 총 16대 기준 초당 40~50만 건</strong>에 달했습니다.
+                분 단위로 떨어지는 <code>.nfcapd</code> 원시 파일을 정해진 시간 안에 파싱해 CSV로 변환하고 분산 저장소에 적재하지 못하면,
+                처리 지연이 누적되어 관제 화면의 신뢰성과 저장소 안정성이 동시에 무너지는 구조였습니다.
+              </p>
+              <p>
+                이 프로젝트는 단순 웹 애플리케이션 구현이 아니라, <strong>저수준 C 파싱 처리기부터 Linux 임시 스토리지, HDFS 클러스터 파라미터,
+                Impala 조회 경로와 운영 웹 화면</strong>까지 전체 파이프라인의 병목을 찾아 해소해야 하는 시스템 엔지니어링 과제였습니다.
+              </p>
+            </section>
+
+            <section class="detail-block">
+              <h2><span class="num">02</span> 핵심 엔지니어링 경험</h2>
+              <div class="decision-list">
+                <div class="decision-item">
+                  <h3>NetFlow 기반 C 오픈소스 파싱부 직접 분석 및 커스터마이징</h3>
+                  <p>
+                    기존 오픈소스 NetFlow 도구를 그대로 쓰기에는 관제·정산 도메인에 필요한 필드 가공과 출력 형식, 처리 성능 요구를 맞추기 어려웠습니다.
+                    C 소스의 파싱 로직을 직접 분석·수정해 필요한 트래픽 항목을 효율적으로 추출하고 후속 저장 파이프라인에 맞는 CSV 형태로 변환하도록 구현했습니다.
+                  </p>
+                </div>
+                <div class="decision-item">
+                  <h3>초당 40~50만 건 처리를 위한 HDFS 파라미터 및 Linux 임시 스토리지 튜닝</h3>
+                  <p>
+                    16대 수집 노드에서 대량의 파일이 지속적으로 유입되는 환경에서 기본 설정 그대로 HDFS를 운영하면 디스크 I/O와 메모리 부하가 급격히 쌓입니다.
+                    가용 하드웨어 사양에 맞춰 Linux 임시 스토리지 운용 방식과 HDFS 파라미터를 조정해 장시간 안정적으로 적재·조회될 수 있는 기반을 마련했습니다.
+                  </p>
+                </div>
+                <div class="decision-item">
+                  <h3>운영 관점의 수집 상태 감시 및 조회 화면 개선</h3>
+                  <p>
+                    수집 파이프라인이 정상 동작하는지 운영자가 즉시 파악할 수 있도록 장비별 Flow 수집 건수 조회 및 통계·설정 조회 경로 개선에 참여했습니다.
+                    웹 계층은 Spring MVC와 Apache Impala 연동을 통해 대용량 데이터를 조회할 수 있도록 구성했습니다.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="detail-block">
+              <h2><span class="num">03</span> IX 트래픽 정산 시스템으로의 확장</h2>
+              <p>
+                트래픽 수집·HDFS 구축 경험은 곧바로 후속 <strong>IX 트래픽 정산 시스템(2019)</strong> 구축으로 이어졌습니다.
+                인터넷 교환망(IX) 트래픽을 정산 자료로 가공하기 위한 <strong>데이터 흐름도와 테이블 명세서를 직접 정리</strong>하고,
+                HDFS 저장 환경 구축 및 정산 가공·조회 웹 개발까지 주도적으로 수행했습니다.
+              </p>
+            </section>
+          </article>
+
+          <aside class="detail-aside">
+            <div class="aside-card">
+              <h3>핵심 엔지니어링 포인트</h3>
+              <ul class="aside-list">
+                <li>NetFlow C 오픈소스 파싱 로직 직접 수정</li>
+                <li>16노드 · 초당 40~50만 건 유입 파이프라인 대응</li>
+                <li>HDFS 파라미터 및 Linux 임시 스토리지 최적화</li>
+                <li>Spring MVC · Apache Impala 기반 조회 화면 개선</li>
+                <li>IX 정산 데이터 흐름도·테이블 명세·HDFS 구축</li>
+              </ul>
+            </div>
+
+            <div class="aside-card">
+              <h3>이 경험이 남긴 자산</h3>
+              <p style="font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.65;">
+                "오픈소스도 필요하면 C 레벨까지 열어 수정하고, 애플리케이션 코드 너머 OS·스토리지·하드웨어 사양까지 함께 봐야
+                대용량 시스템이 산다"는 관점이 이때 자리 잡았습니다.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="case-pager" aria-label="다른 사례로 이동">
+          <a class="btn btn-secondary" href="simulation.html">← 이전: 항공기 복합위협 M&amp;S</a>
+          <div class="pager-links">
+            <a class="btn btn-secondary" href="forklift.html">다음: 지게차 CAN 프로토콜 관제 →</a>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>JaeSik Oh · Systems &amp; M&amp;S Engineer</span>
+      <div class="footer-links">
+        <a href="../index.html">홈</a>
+        <a href="../archive.html">전체 프로젝트</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+  <script src="../assistant.js"></script>
+</body>
+</html>

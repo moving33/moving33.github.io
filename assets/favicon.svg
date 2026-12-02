@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="JaeSik Oh">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <path d="M35 16v21.5c0 6.8-4.1 10.7-10.7 10.7-4 0-7.2-1.4-9.3-3.9l4.2-4.6c1.3 1.4 2.9 2.2 4.8 2.2 2.9 0 4.5-1.7 4.5-4.8V16H35z" fill="#f8fafc"/>
+  <circle cx="44.5" cy="43.5" r="4.8" fill="#3b82f6"/>
+</svg>

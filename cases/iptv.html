@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="태국 IPTV 상용 서비스 관제 인프라 PL — Docker 표준화, MariaDB HA 이중화, SSO 통합, SNMP 오탐 제거 사례">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="태국 IPTV 서비스 인프라 관제 시스템 · JaeSik Oh">
+  <meta property="og:description" content="Docker 표준화 · MariaDB HA 이중화 · SSO 통합 · 루프백 오탐 필터링 및 후속 증설 아키텍처 PL">
+  <meta property="og:image" content="../assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>태국 IPTV 서비스 인프라 관제 시스템 · JaeSik Oh</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>
+    (function(){try{var t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">JaeSik Oh</span>
+        <span class="brand-role">오재식 · Systems &amp; M&amp;S Engineer</span>
+      </a>
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="../index.html#cases" aria-current="page">대표 사례</a>
+        <a href="../index.html#publications">논문·R&amp;D</a>
+        <a href="../index.html#career">경력·학력</a>
+        <a href="../archive.html">전체 프로젝트</a>
+        <a class="nav-cta" href="../index.html#contact">연락하기</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span data-theme-label>다크</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">홈</a> <span>/</span> <a href="../index.html#cases">대표 사례</a> <span>/</span> <span>04</span></p>
+        <div class="case-hero-grid">
+          <div>
+            <p class="case-eyebrow">해외 통신 상용 인프라 · 개발 총괄(PL)</p>
+            <h1>태국 IPTV 서비스 인프라 관제 시스템</h1>
+            <p class="case-hero-lead">
+              해외 상용 IPTV 운영팀이 네트워크 장비와 서버 상태를 중단 없이 감시할 수 있도록
+              관제 아키텍처 설계와 개발을 총괄했습니다. Docker 컨테이너 배포, MariaDB 이중화, 오탐 포트 필터링부터
+              구축 이후 서버 증설 설계까지 서비스 생명주기 전반을 이끌었습니다.
+            </p>
+          </div>
+          <dl class="meta-table">
+            <div><dt>참여 기간</dt><dd>2020 – 2023 <span style="color: var(--ink-muted); font-weight: 400;">(구축 총괄 · 후속 증설 설계)</span></dd></div>
+            <div><dt>담당 역할</dt><dd>개발 총괄(PL) · 인프라 설계 · SSO/관제 구현 · 증설 설계</dd></div>
+            <div><dt>기술 스택</dt><dd>Java · Spring Boot · Docker · MariaDB (HA) · SNMP · SSO</dd></div>
+            <div><dt>주요 포인트</dt><dd>DB 이중화, 루프백 포트 오탐 제어, 2022~2023 증설 아키텍처</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="arch-section" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="arch-frame">
+          <div class="arch-frame-head">
+            <strong id="arch-title">상용 IPTV 관제 인프라 및 고가용성 구성도 (HA Monitoring Architecture)</strong>
+            <span class="mono">SSO + SNMP Filter → Docker / Spring Boot → MariaDB HA → Capacity Scale-Out</span>
+          </div>
+          <svg viewBox="0 0 980 260" role="img" aria-label="운영 계정 SSO와 SNMP 수집 및 오탐 필터링이 Docker 기반 Spring Boot 관제 서비스, MariaDB 이중화, 후속 서버 증설 아키텍처로 이어지는 구성도">
+            <defs>
+              <marker id="ip-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="svg-marker" d="M 0 1.5 L 8.5 5 L 0 8.5 z"/>
+              </marker>
+            </defs>
+
+            <rect class="svg-node" x="14" y="28" width="210" height="88" rx="10"/>
+            <text class="svg-muted" x="30" y="52" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">01-A · Identity</text>
+            <text class="svg-title" x="30" y="78" font-size="13.5" font-weight="750">기존 운영 계정 SSO</text>
+            <text class="svg-body" x="30" y="100" font-size="11">현지 운영팀 통합 로그인 연동</text>
+
+            <rect class="svg-node" x="14" y="142" width="210" height="88" rx="10"/>
+            <text class="svg-muted" x="30" y="166" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">01-B · Telemetry</text>
+            <text class="svg-title" x="30" y="192" font-size="13.5" font-weight="750">네트워크·서버 SNMP</text>
+            <text class="svg-accent" x="30" y="214" font-size="11" font-weight="600">루프백 포트 오탐 제외 규칙 적용</text>
+
+            <path class="svg-edge" d="M 224 72 L 278 116" marker-end="url(#ip-arr)"/>
+            <path class="svg-edge" d="M 224 186 L 278 142" marker-end="url(#ip-arr)"/>
+
+            <rect class="svg-node-accent" x="284" y="36" width="236" height="186" rx="10"/>
+            <text class="svg-accent" x="302" y="62" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">02 · Containerized NMS</text>
+            <text class="svg-title-accent" x="402" y="98" text-anchor="middle" font-size="14.5" font-weight="800">Docker Runtime</text>
+            <text class="svg-accent" x="402" y="122" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11.2">Java · Spring Boot</text>
+            <text class="svg-body" x="402" y="146" text-anchor="middle" font-size="11.2">장비·서버 상태 통합 관제 웹</text>
+            <rect class="svg-subbox-accent" x="308" y="164" width="188" height="36" rx="6"/>
+            <text class="svg-body" x="402" y="186" text-anchor="middle" font-size="10.5">표준화된 컨테이너 배포·운영</text>
+
+            <line class="svg-edge" x1="520" y1="129" x2="558" y2="129" marker-end="url(#ip-arr)"/>
+
+            <rect class="svg-node" x="564" y="36" width="186" height="186" rx="10"/>
+            <text class="svg-muted" x="580" y="62" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">03 · High Availability</text>
+            <text class="svg-title" x="657" y="98" text-anchor="middle" font-size="14" font-weight="800">MariaDB 이중화</text>
+            <rect class="svg-subbox" x="584" y="116" width="66" height="36" rx="6"/>
+            <text class="svg-title" x="617" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10">Primary</text>
+            <rect class="svg-subbox" x="664" y="116" width="66" height="36" rx="6"/>
+            <text class="svg-title" x="697" y="138" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10">Standby</text>
+            <text class="svg-body" x="657" y="180" text-anchor="middle" font-size="11">DB 단일 장애점 제거</text>
+            <text class="svg-muted" x="657" y="198" text-anchor="middle" font-size="10">관제 연속성 확보</text>
+
+            <line class="svg-edge" x1="750" y1="129" x2="786" y2="129" marker-end="url(#ip-arr)"/>
+
+            <rect class="svg-node" x="792" y="36" width="172" height="186" rx="10"/>
+            <text class="svg-muted" x="808" y="62" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">04 · Scale-Out</text>
+            <text class="svg-title" x="878" y="98" text-anchor="middle" font-size="14" font-weight="800">운영 &amp; 증설 설계</text>
+            <text class="svg-body" x="878" y="126" text-anchor="middle" font-size="11">2022 증설 방안·유지보수</text>
+            <text class="svg-body" x="878" y="146" text-anchor="middle" font-size="11">2023 증설 서버 구성</text>
+            <text class="svg-body" x="878" y="166" text-anchor="middle" font-size="11">설계서 작성 주도</text>
+            <text class="svg-muted" x="878" y="198" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.8">Full Lifecycle PL</text>
+          </svg>
+        </div>
+        <p class="arch-caption">* 해외 상용 서비스의 무중단 운영과 확장성을 고려해 설계한 관제 인프라 구성 개념도입니다.</p>
+      </div>
+    </section>
+
+    <section class="detail-body">
+      <div class="wrap">
+        <div class="detail-layout">
+          <article class="detail-article">
+            <section class="detail-block">
+              <h2><span class="num">01</span> 배경과 PL로서의 책임</h2>
+              <p>
+                해외(태국) 상용 IPTV 서비스의 네트워크 장비와 서버를 통합 감시하는 관제 시스템 구축 프로젝트에서
+                <strong>개발 총괄(PL)</strong>을 맡았습니다. 원격·해외 상용 환경 특성상 한 번 배포되면 장애 대응과 재배포 비용이 크기 때문에,
+                단순 기능 구현을 넘어 <strong>인프라 구성, 배포 표준화, 장애 내성(HA), 운영자 인증 연동</strong>까지 일관된 아키텍처가 필요했습니다.
+              </p>
+            </section>
+
+            <section class="detail-block">
+              <h2><span class="num">02</span> 핵심 엔지니어링 판단</h2>
+              <div class="decision-list">
+                <div class="decision-item">
+                  <h3>Docker 컨테이너화 및 MariaDB 이중화(HA) 아키텍처 구축</h3>
+                  <p>
+                    Spring Boot 기반 관제 애플리케이션을 Docker 컨테이너 환경으로 패키징해 배포 환경 차이에 따른 리스크를 줄이고,
+                    관제 데이터의 단일 장애점(SPOF)을 없애기 위해 MariaDB 이중화 구성을 직접 설계·구현했습니다.
+                  </p>
+                </div>
+                <div class="decision-item">
+                  <h3>기존 운영 계정 SSO 연동 및 실운영 오탐(False Positive) 개선</h3>
+                  <p>
+                    현지 운영팀이 별도 계정 관리 부담 없이 기존 계정으로 접속할 수 있도록 SSO 통합 로그인을 구현했습니다.
+                    또한 운영 중 루프백(Loopback) 포트의 사용률 오류가 고장 통계에 반복 집계되는 문제를 파악하고,
+                    해당 포트를 관제 대상에서 제외하도록 조치해 고장 통계의 정확도와 운영자 신뢰도를 높였습니다.
+                  </p>
+                </div>
+                <div class="decision-item">
+                  <h3>구축 완료 이후까지 이어진 서버 증설 아키텍처 설계 (2022–2023)</h3>
+                  <p>
+                    초기 구축으로 끝나지 않고 서비스 확장에 대응해 2022년 서버 증설 방안 및 유지보수 계획 수립에 참여했으며,
+                    2023년에는 증설에 필요한 서버 구성 설계서를 주도적으로 작성했습니다.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="detail-block">
+              <h2><span class="num">03</span> 이 프로젝트가 증명하는 역량</h2>
+              <p>
+                초기 인프라 설계와 PL 리딩부터 실제 운영 현장의 자잘하지만 치명적인 오탐 이슈 해결,
+                그리고 2~3년 뒤 트래픽·장비 증가에 맞춘 서버 증설 설계까지 <strong>상용 시스템의 전체 생애주기를 책임져 본 경험</strong>입니다.
+              </p>
+            </section>
+          </article>
+
+          <aside class="detail-aside">
+            <div class="aside-card">
+              <h3>직접 담당한 범위 (PL)</h3>
+              <ul class="aside-list">
+                <li>관제 시스템 인프라 설계 및 개발 총괄</li>
+                <li>기존 운영 계정 연동 통합 로그인(SSO) 구현</li>
+                <li>SNMP 장비·서버 상태 관제 웹 구현</li>
+                <li>Docker 컨테이너 배포 환경 &amp; MariaDB 이중화</li>
+                <li>루프백 포트 오탐 필터링 및 후속 서버 증설 설계</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="case-pager" aria-label="다른 사례로 이동">
+          <a class="btn btn-secondary" href="forklift.html">← 이전: 지게차 CAN 프로토콜 관제</a>
+          <div class="pager-links">
+            <a class="btn btn-secondary" href="../archive.html">전체 17개 프로젝트 보기 →</a>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>JaeSik Oh · Systems &amp; M&amp;S Engineer</span>
+      <div class="footer-links">
+        <a href="../index.html">홈</a>
+        <a href="../archive.html">전체 프로젝트</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+  <script src="../assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="M&S·실시간 데이터 파이프라인, 대용량 관제 아키텍처, 도메인 주도 AI 엔지니어링을 설계하고 구현하는 8년 차 Systems & M&S Engineer 오재식의 포트폴리오입니다.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="JaeSik Oh · Systems &amp; M&amp;S Engineer">
+  <meta property="og:description" content="항공 M&amp;S·XR 분석 플랫폼, 초당 40~50만 건 트래픽 파이프라인, CAN 역분석, 도메인 주도 AI 워크플로우 — 8년 차 시스템 아키텍트 오재식 포트폴리오">
+  <meta property="og:image" content="assets/og-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>JaeSik Oh · Systems &amp; M&amp;S Engineer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <script>
+    (function(){try{var p=new URLSearchParams(location.search).get('theme');var t=(p==='dark'||p==='light')?p:localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="JaeSik Oh 포트폴리오 처음으로">
+        <span class="brand-name">JaeSik Oh</span>
+        <span class="brand-role">오재식 · Systems &amp; M&amp;S Engineer</span>
+      </a>
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="#cases">대표 사례</a>
+        <a href="#publications">논문·R&amp;D</a>
+        <a href="#career">경력·학력</a>
+        <a href="archive.html">전체 프로젝트</a>
+        <a class="nav-cta" href="#contact">연락하기</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span data-theme-label>다크</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="profile-identity">
+              <img class="profile-photo" src="assets/profile.jpg" width="78" height="78" alt="오재식 프로필 사진">
+              <div class="profile-identity-meta">
+                <div class="profile-name-row">
+                  <span class="profile-en">JaeSik Oh</span>
+                  <span class="profile-ko">오재식 · 경력 약 8년</span>
+                </div>
+                <p class="profile-tagline">Systems &amp; M&amp;S Engineer · 실시간 데이터 &amp; 시스템 아키텍트</p>
+              </div>
+            </div>
+
+            <h1 id="hero-title">
+              복잡한 실시간 데이터를 <span class="accent-text">시스템으로 설계</span>하고,<br>
+              도메인의 경계를 넘어 끝까지 구현합니다.
+            </h1>
+            <p class="hero-lead">
+              초당 40~50만 건의 통신망 트래픽 파이프라인부터 산업 장비 CAN 역분석, 항공기 복합위협 M&amp;S·XR 분석 플랫폼까지 —
+              프로토콜과 인프라 설계부터 운영·분석 UI 구현, 그리고 팀의 AI 개발 기준 수립까지 직접 이끌어 온 엔지니어입니다.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#cases">대표 사례 4편 보기 →</a>
+              <a class="btn btn-secondary" href="#publications">국제 논문 4편</a>
+              <a class="btn btn-secondary" href="archive.html">전체 17건 아카이브</a>
+            </div>
+          </div>
+
+          <aside class="snapshot-card" aria-label="엔지니어 요약 프로필">
+            <div class="snapshot-head">
+              <span class="snapshot-title">Engineering Summary</span>
+              <span class="snapshot-meta">2026.12 기준</span>
+            </div>
+            <dl class="snapshot-list">
+              <div class="snapshot-row">
+                <dt>현재 소속</dt>
+                <dd><strong>모아소프트</strong> 제품개발본부 선임<span class="snapshot-sub">항공기 복합위협 M&amp;S 데이터 파이프라인 · 분석 · XR</span></dd>
+              </div>
+              <div class="snapshot-row">
+                <dt>주력 분야</dt>
+                <dd>M&amp;S 시뮬레이션 · 실시간 데이터 · 대용량 관제 인프라 · XR</dd>
+              </div>
+              <div class="snapshot-row">
+                <dt>주요 스택</dt>
+                <dd>
+                  <div class="snapshot-tags">
+                    <span class="tag tag--accent">Python</span>
+                    <span class="tag tag--accent">C/C++</span>
+                    <span class="tag">Java · Spring Boot · JPA</span>
+                    <span class="tag">Kafka</span>
+                    <span class="tag">HDFS</span>
+                    <span class="tag">PostgreSQL</span>
+                  </div>
+                </dd>
+              </div>
+              <div class="snapshot-row">
+                <dt>검증 성과</dt>
+                <dd><strong>국제 논문 4편</strong> · <strong>국가 R&amp;D 9건</strong> · 초당 40~50만 건 트래픽 튜닝</dd>
+              </div>
+              <div class="snapshot-row">
+                <dt>AI 워크플로우</dt>
+                <dd>로컬 모델(Ollama) 서빙·파인튜닝 · 멀티 LLM 공통 규칙 · MCP 도구</dd>
+              </div>
+              <div class="snapshot-row">
+                <dt>학력 병행</dt>
+                <dd><strong>고려사이버대학교</strong> 소프트웨어공학과 재학<span class="snapshot-sub">(2025 – 현재)</span></dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+
+        <div class="proof-bar" aria-label="핵심 경력 요약 지표">
+          <div class="proof-item">
+            <p class="proof-value">약 8년<span>+</span></p>
+            <p class="proof-label">시스템 아키텍처 설계 · End-to-End 구현 · PL 총괄</p>
+          </div>
+          <div class="proof-item">
+            <p class="proof-value">40~50만<span>/s</span></p>
+            <p class="proof-label">16노드 트래픽 수집 · C 파서 수정 · HDFS 튜닝</p>
+          </div>
+          <div class="proof-item">
+            <p class="proof-value">논문 <span>4</span> · R&amp;D <span>9</span></p>
+            <p class="proof-label">I/ITSEC·WSC 공동저자 4편 · IRIS 국가 R&amp;D 9건 참여</p>
+          </div>
+          <div class="proof-item">
+            <p class="proof-value">Multi-Stack</p>
+            <p class="proof-label">Python · C/C++ · Java/Spring Boot · Kafka · HDFS · XR · AI</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CORE STRENGTHS ==================== -->
+    <section id="strengths" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">01 / Core Capabilities</p>
+            <h2 class="section-title">핵심 엔지니어링 역량</h2>
+            <p class="section-desc">특정 프레임워크나 역할 구분에 갇히지 않고, 현장의 데이터 특성과 인프라 제약에 맞는 구조를 직접 설계하고 구현해 왔습니다.</p>
+          </div>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <span class="pillar-num">01 · M&amp;S &amp; REAL-TIME DATA</span>
+            <h3>M&amp;S · 실시간 시뮬레이션 &amp; XR 시스템</h3>
+            <p>
+              비행 시뮬레이터와 위협 모델에서 발생하는 실시간 텔레메트리를 Kafka·PostgreSQL 파이프라인으로 안정화하고,
+              실행 장비 사양에 맞춘 DB 최적화와 다중 시점 분석 도구·XR 헤드셋 안내 화면까지 하나의 흐름으로 통합합니다.
+            </p>
+            <div class="tag-row">
+              <span class="tag tag--accent">Python</span>
+              <span class="tag tag--accent">C++</span>
+              <span class="tag">Kafka</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">XR / HMD</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">02 · SYSTEMS &amp; INFRASTRUCTURE</span>
+            <h3>고부하 트래픽 · 프로토콜 역분석 &amp; 관제 PL</h3>
+            <p>
+              NetFlow C 오픈소스의 파싱 로직을 직접 수정하고 16대 서버 기준 초당 40~50만 건의 데이터를 HDFS로 튜닝한 경험,
+              문서 없는 지게차 CAN 신호를 실차 역분석해 Spring Boot·JPA 기반 관제로 완성한 경험, 해외 IPTV 상용 인프라를 총괄(PL)한 경험을 보유하고 있습니다.
+            </p>
+            <div class="tag-row">
+              <span class="tag tag--accent">C / NetFlow</span>
+              <span class="tag tag--accent">HDFS 튜닝</span>
+              <span class="tag">Java · Spring Boot · JPA</span>
+              <span class="tag">CAN · SNMP</span>
+              <span class="tag">Docker · HA</span>
+            </div>
+          </article>
+
+          <article class="pillar-card">
+            <span class="pillar-num">03 · AI ENGINEERING &amp; LEADERSHIP</span>
+            <h3>도메인 주도 AI 엔지니어링 &amp; 기술 리딩</h3>
+            <p>
+              AI에게 막연히 구현을 맡기지 않고 도메인 이해와 아키텍처 검증을 중심에 둡니다.
+              GPT·Gemini·Claude가 동일한 개발·리뷰 기준을 따르도록 공통 규칙을 체계화하고, 로컬 모델(Ollama) 서빙·파인튜닝 및 팀 문서 표준화(MCP) 도구를 구축합니다.
+            </p>
+            <div class="tag-row">
+              <span class="tag tag--accent">Local LLM · Fine-tuning</span>
+              <span class="tag tag--accent">Multi-LLM Rules</span>
+              <span class="tag">MCP / 자동화</span>
+              <span class="tag">PL · 아키텍처 리뷰</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FEATURED CASE STUDIES ==================== -->
+    <section id="cases" class="section section--subtle">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">02 / Featured Case Studies</p>
+            <h2 class="section-title">대표 프로젝트 4선</h2>
+            <p class="section-desc">각 카드를 클릭하면 기술 스택 흐름 아키텍처 구성도, 직면했던 기술적 제약, 직접 내린 설계 판단과 검증 결과를 자세히 볼 수 있습니다.</p>
+          </div>
+          <a class="section-link" href="archive.html">전체 프로젝트 17건 보기 ↗</a>
+        </div>
+
+        <div class="cases-grid">
+          <!-- CASE 1: SIMULATION -->
+          <article class="case-card">
+            <div class="case-visual">
+              <div class="case-visual-meta">
+                <span>01 · M&amp;S · Real-Time XR Pipeline</span>
+                <span class="case-badge case-badge--accent">진행 중 · 논문 4편 연계</span>
+              </div>
+              <svg viewBox="0 0 460 124" role="img" aria-label="Flight Sim에서 Kafka, PostgreSQL을 거쳐 XR 안내와 다중 시점 분석 도구로 이어지는 흐름도">
+                <defs>
+                  <marker id="m1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path class="svg-marker" d="M 0 1.5 L 8.5 5 L 0 8.5 z"/>
+                  </marker>
+                </defs>
+                <rect class="svg-node" x="6" y="38" width="84" height="48" rx="7"/>
+                <text class="svg-title" x="48" y="58" text-anchor="middle" font-size="10.5" font-weight="700">Flight Sim</text>
+                <text class="svg-muted" x="48" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">Telemetry</text>
+
+                <line class="svg-edge" x1="90" y1="62" x2="112" y2="62" marker-end="url(#m1)"/>
+
+                <rect class="svg-node" x="116" y="38" width="82" height="48" rx="7"/>
+                <text class="svg-title" x="157" y="58" text-anchor="middle" font-size="10.5" font-weight="700">Kafka</text>
+                <text class="svg-muted" x="157" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">C++ / Python</text>
+
+                <line class="svg-edge" x1="198" y1="62" x2="220" y2="62" marker-end="url(#m1)"/>
+
+                <rect class="svg-node-accent" x="224" y="38" width="94" height="48" rx="7"/>
+                <text class="svg-title-accent" x="271" y="58" text-anchor="middle" font-size="10.5" font-weight="700">PostgreSQL</text>
+                <text class="svg-accent" x="271" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">HW 사양 최적화</text>
+
+                <path class="svg-edge" d="M 318 52 L 348 32" marker-end="url(#m1)"/>
+                <path class="svg-edge" d="M 318 72 L 348 92" marker-end="url(#m1)"/>
+
+                <rect class="svg-node" x="352" y="12" width="102" height="40" rx="7"/>
+                <text class="svg-title" x="403" y="36" text-anchor="middle" font-size="10.5" font-weight="700">XR HMD 안내</text>
+
+                <rect class="svg-node" x="352" y="72" width="102" height="40" rx="7"/>
+                <text class="svg-title" x="403" y="96" text-anchor="middle" font-size="10.5" font-weight="700">다중 시점 분석</text>
+              </svg>
+            </div>
+            <div class="case-content">
+              <p class="case-role">방산 연구개발 M&amp;S · 인프라 설계 · 데이터 파이프라인 &amp; XR 연동</p>
+              <h3><a class="case-link" href="cases/simulation.html">항공기 복합위협 시뮬레이션 &amp; XR 분석 플랫폼</a></h3>
+              <p class="case-summary">
+                시뮬레이터에서 발생하는 실시간 위협·비행 텔레메트리를 Kafka–PostgreSQL로 수집·최적화하고,
+                사후 다중 시점 분석 도구와 XR 헤드셋 실시간 안내 화면까지 통합 구축했습니다.
+              </p>
+              <ul class="case-highlights">
+                <li>실행 장비 하드웨어 사양에 맞춘 시뮬레이션 DB 스키마·저장 구조 최적화</li>
+                <li>개발한 분석 도구를 실제 연구 과제의 시뮬레이션 검증 워크플로우에 직접 활용</li>
+                <li>관련 연구 성과로 I/ITSEC 2025·2026 및 WSC 2026 국제 학술 논문 4편 공저</li>
+              </ul>
+              <div class="case-footer">
+                <div class="tag-row">
+                  <span class="tag">Python</span>
+                  <span class="tag">C++</span>
+                  <span class="tag">Kafka</span>
+                  <span class="tag">PostgreSQL</span>
+                  <span class="tag">XR</span>
+                </div>
+                <span class="case-cta">아키텍처·상세 보기 →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 2: TRAFFIC / FLOW NMS -->
+          <article class="case-card">
+            <div class="case-visual">
+              <div class="case-visual-meta">
+                <span>02 · 400K–500K Flows/sec Pipeline</span>
+                <span class="case-badge">C 오픈소스 수정 · HDFS 튜닝</span>
+              </div>
+              <svg viewBox="0 0 460 124" role="img" aria-label="16 수집 노드에서 C NetFlow 파서, HDFS 튜닝 저장소, Impala 관제 웹으로 이어지는 흐름도">
+                <defs>
+                  <marker id="m2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path class="svg-marker" d="M 0 1.5 L 8.5 5 L 0 8.5 z"/>
+                  </marker>
+                </defs>
+                <rect class="svg-node" x="6" y="36" width="96" height="52" rx="7"/>
+                <text class="svg-title" x="54" y="57" text-anchor="middle" font-size="10.5" font-weight="700">16 수집 노드</text>
+                <text class="svg-muted" x="54" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">40~50만/sec</text>
+
+                <line class="svg-edge" x1="102" y1="62" x2="122" y2="62" marker-end="url(#m2)"/>
+
+                <rect class="svg-node-accent" x="126" y="36" width="102" height="52" rx="7"/>
+                <text class="svg-title-accent" x="177" y="57" text-anchor="middle" font-size="10.5" font-weight="700">C NetFlow 파서</text>
+                <text class="svg-accent" x="177" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">오픈소스 파싱 수정</text>
+
+                <line class="svg-edge" x1="228" y1="62" x2="248" y2="62" marker-end="url(#m2)"/>
+
+                <rect class="svg-node" x="252" y="36" width="96" height="52" rx="7"/>
+                <text class="svg-title" x="300" y="57" text-anchor="middle" font-size="10.5" font-weight="700">HDFS + Linux</text>
+                <text class="svg-muted" x="300" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">파라미터 튜닝</text>
+
+                <line class="svg-edge" x1="348" y1="62" x2="368" y2="62" marker-end="url(#m2)"/>
+
+                <rect class="svg-node" x="372" y="36" width="82" height="52" rx="7"/>
+                <text class="svg-title" x="413" y="57" text-anchor="middle" font-size="10.5" font-weight="700">Impala 웹</text>
+                <text class="svg-muted" x="413" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">관제 · IX 정산</text>
+              </svg>
+            </div>
+            <div class="case-content">
+              <p class="case-role">대용량 통신망 트래픽 관제 · 저수준 파싱 &amp; 분산 저장 최적화</p>
+              <h3><a class="case-link" href="cases/traffic.html">초당 40~50만 건 통신망 트래픽 관제 파이프라인</a></h3>
+              <p class="case-summary">
+                서버 1대당 초당 2~3만 건, 총 16대 규모로 유입되는 대규모 NetFlow 트래픽을 안정적으로 수집·조회하기 위해
+                C 오픈소스 파서 수정부터 HDFS 클러스터 파라미터 튜닝까지 직접 수행했습니다.
+              </p>
+              <ul class="case-highlights">
+                <li>NetFlow 기반 C 오픈소스의 파싱 로직을 직접 분석·수정해 고속 CSV 처리 파이프라인 구현</li>
+                <li>가용 하드웨어·Linux 임시 스토리지에 맞춘 HDFS 설정 및 파라미터 최적화</li>
+                <li>후속 IX 트래픽 정산 시스템의 데이터 흐름도·테이블 명세·HDFS 구축까지 확장</li>
+              </ul>
+              <div class="case-footer">
+                <div class="tag-row">
+                  <span class="tag">C</span>
+                  <span class="tag">HDFS</span>
+                  <span class="tag">Apache Impala</span>
+                  <span class="tag">Java · Spring MVC</span>
+                </div>
+                <span class="case-cta">아키텍처·상세 보기 →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 3: FORKLIFT CAN -->
+          <article class="case-card">
+            <div class="case-visual">
+              <div class="case-visual-meta">
+                <span>03 · Industrial CAN Reverse-Engineering</span>
+                <span class="case-badge">개발 책임자 (PL)</span>
+              </div>
+              <svg viewBox="0 0 460 124" role="img" aria-label="이기종 지게차 CAN 신호에서 역분석 모듈, Spring Boot와 JPA 기반 데이터 계층, 관제 웹으로 이어지는 흐름도">
+                <defs>
+                  <marker id="m3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path class="svg-marker" d="M 0 1.5 L 8.5 5 L 0 8.5 z"/>
+                  </marker>
+                </defs>
+                <rect class="svg-node" x="6" y="36" width="90" height="52" rx="7"/>
+                <text class="svg-title" x="51" y="57" text-anchor="middle" font-size="10.5" font-weight="700">이기종 지게차</text>
+                <text class="svg-muted" x="51" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">CAN · Serial</text>
+
+                <line class="svg-edge" x1="96" y1="62" x2="116" y2="62" marker-end="url(#m3)"/>
+
+                <rect class="svg-node-accent" x="120" y="36" width="110" height="52" rx="7"/>
+                <text class="svg-title-accent" x="175" y="57" text-anchor="middle" font-size="10.5" font-weight="700">CAN 역분석 모듈</text>
+                <text class="svg-accent" x="175" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">주행·제동·배터리</text>
+
+                <line class="svg-edge" x1="230" y1="62" x2="250" y2="62" marker-end="url(#m3)"/>
+
+                <rect class="svg-node" x="254" y="36" width="90" height="52" rx="7"/>
+                <text class="svg-title" x="299" y="57" text-anchor="middle" font-size="10.5" font-weight="700">차량별 DB</text>
+                <text class="svg-muted" x="299" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">JPA · Batch</text>
+
+                <line class="svg-edge" x1="344" y1="62" x2="364" y2="62" marker-end="url(#m3)"/>
+
+                <rect class="svg-node" x="368" y="36" width="86" height="52" rx="7"/>
+                <text class="svg-title" x="411" y="57" text-anchor="middle" font-size="10.5" font-weight="700">관제 웹 UI</text>
+                <text class="svg-muted" x="411" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">Spring Boot</text>
+              </svg>
+            </div>
+            <div class="case-content">
+              <p class="case-role">산업 장비 연동 · 개발 책임자(PL) · 프로토콜 역분석부터 UI까지</p>
+              <h3><a class="case-link" href="cases/forklift.html">지게차 CAN 프로토콜 역분석 및 관제 시스템</a></h3>
+              <p class="case-summary">
+                모델마다 상이한 CAN 규격 문서가 부족한 제약 속에서, 현장 운전자와 실차 주행 동작을 대조해
+                CAN 신호를 역분석하고 Spring Boot·JPA 기반 프로토콜 해석 모듈·DB·관제 UI/UX를 End-to-End로 설계·구현했습니다.
+              </p>
+              <ul class="case-highlights">
+                <li>현장 실차에서 전진·후진·제동 동작별 CAN 메시지 변화를 대조해 상태 해석 규칙 도출</li>
+                <li>모델별 차이를 흡수하는 프로토콜 분석 모듈 및 Spring Boot·JPA 기반 차량별 DB 설계</li>
+                <li>실차 시험을 통해 가동 시간·주행 속도·배터리 상태 수집 및 관제 화면 검증</li>
+              </ul>
+              <div class="case-footer">
+                <div class="tag-row">
+                  <span class="tag">CAN Protocol</span>
+                  <span class="tag">Java</span>
+                  <span class="tag">Spring Boot</span>
+                  <span class="tag">JPA</span>
+                </div>
+                <span class="case-cta">아키텍처·상세 보기 →</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- CASE 4: THAILAND IPTV -->
+          <article class="case-card">
+            <div class="case-visual">
+              <div class="case-visual-meta">
+                <span>04 · Global IPTV NMS · HA Infrastructure</span>
+                <span class="case-badge">개발 총괄 (PL)</span>
+              </div>
+              <svg viewBox="0 0 460 124" role="img" aria-label="운영 계정 SSO와 SNMP 수집이 Docker 기반 관제 서비스, MariaDB 이중화, 증설 설계로 이어지는 흐름도">
+                <defs>
+                  <marker id="m4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+                    <path class="svg-marker" d="M 0 1.5 L 8.5 5 L 0 8.5 z"/>
+                  </marker>
+                </defs>
+                <rect class="svg-node" x="6" y="12" width="98" height="42" rx="7"/>
+                <text class="svg-title" x="55" y="30" text-anchor="middle" font-size="10" font-weight="700">운영 계정 SSO</text>
+                <text class="svg-muted" x="55" y="45" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4">통합 로그인</text>
+
+                <rect class="svg-node" x="6" y="70" width="98" height="42" rx="7"/>
+                <text class="svg-title" x="55" y="88" text-anchor="middle" font-size="10" font-weight="700">네트워크·서버</text>
+                <text class="svg-muted" x="55" y="103" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4">SNMP + 오탐필터</text>
+
+                <path class="svg-edge" d="M 104 33 L 136 54" marker-end="url(#m4)"/>
+                <path class="svg-edge" d="M 104 91 L 136 70" marker-end="url(#m4)"/>
+
+                <rect class="svg-node-accent" x="140" y="36" width="112" height="52" rx="7"/>
+                <text class="svg-title-accent" x="196" y="57" text-anchor="middle" font-size="10.5" font-weight="700">Docker Runtime</text>
+                <text class="svg-accent" x="196" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">Spring Boot NMS</text>
+
+                <line class="svg-edge" x1="252" y1="62" x2="274" y2="62" marker-end="url(#m4)"/>
+
+                <rect class="svg-node" x="278" y="36" width="84" height="52" rx="7"/>
+                <text class="svg-title" x="320" y="57" text-anchor="middle" font-size="10.5" font-weight="700">MariaDB</text>
+                <text class="svg-muted" x="320" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.8">이중화 (HA)</text>
+
+                <line class="svg-edge" x1="362" y1="62" x2="380" y2="62" marker-end="url(#m4)"/>
+
+                <rect class="svg-node" x="384" y="36" width="70" height="52" rx="7"/>
+                <text class="svg-title" x="419" y="57" text-anchor="middle" font-size="10" font-weight="700">운영·증설</text>
+                <text class="svg-muted" x="419" y="74" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.4">2020→2023</text>
+              </svg>
+            </div>
+            <div class="case-content">
+              <p class="case-role">해외 통신 서비스 관제 · 인프라 설계 및 개발 총괄(PL)</p>
+              <h3><a class="case-link" href="cases/iptv.html">태국 IPTV 서비스 인프라 관제 시스템</a></h3>
+              <p class="case-summary">
+                태국 IPTV 운영팀을 위한 관제 시스템 아키텍처 설계와 개발을 총괄했습니다.
+                Docker 컨테이너 기반 배포와 MariaDB 이중화를 구축하고, 운영 단계의 오탐 개선과 서버 증설 설계까지 책임졌습니다.
+              </p>
+              <ul class="case-highlights">
+                <li>기존 운영 계정과 연동되는 SSO 통합 로그인 및 SNMP 장비·서버 관제 대시보드 구현</li>
+                <li>Docker 컨테이너화 및 MariaDB 이중화 설계로 상용 서비스 장애 대응력 확보</li>
+                <li>루프백 포트 사용률 오탐 필터링 조치 및 2022~2023년 후속 서버 증설 아키텍처 설계</li>
+              </ul>
+              <div class="case-footer">
+                <div class="tag-row">
+                  <span class="tag">Java</span>
+                  <span class="tag">Spring Boot</span>
+                  <span class="tag">Docker</span>
+                  <span class="tag">MariaDB HA</span>
+                  <span class="tag">SNMP · SSO</span>
+                </div>
+                <span class="case-cta">아키텍처·상세 보기 →</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PUBLICATIONS & NATIONAL R&D ==================== -->
+    <section id="publications" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">03 / Publications &amp; National R&amp;D</p>
+            <h2 class="section-title">국제 학술 논문 및 국가 R&amp;D 수행 이력</h2>
+            <p class="section-desc">
+              항공기 복합위협 시뮬레이션의 실시간 데이터 파이프라인·분석 인프라 구축 경험이 공군사관학교 연구진과의 공동 연구로 이어져
+              I/ITSEC·WSC 국제 논문 4편에 참여했으며, 2018년부터 총 9건의 국가 R&amp;D 과제(IRIS 등재)를 수행했습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="pub-list">
+          <article class="pub-card">
+            <div class="pub-meta">
+              <span class="pub-venue">I/ITSEC 2026</span>
+              <div class="pub-badges">
+                <span class="badge badge--author">공동저자</span>
+              </div>
+              <span class="pub-session">ECIT 5 · Training Autonomous Warfighters</span>
+            </div>
+            <div class="pub-body">
+              <h3>Tactical Threat Avoidance System for Aerial Combat Platforms: A Deep Reinforcement Learning Framework Incorporating Probabilistic Threat Maps and Flight Dynamics</h3>
+              <p class="pub-summary">확률적 위협 지도와 비행 동역학을 결합한 심층 강화학습 기반 항공기 전술 위협 회피 프레임워크 연구. 시뮬레이션 데이터 인프라 및 텔레메트리 처리·분석 체계 구축 기여.</p>
+              <p class="pub-authors">Younhyuck Chang, <strong>JaeSik Oh</strong>, Younhoe Song, Kyung Kook Mun, Byungdoo Lee, Younggun Lee, Seunghoon Yoo, Joonha Jang</p>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-meta">
+              <span class="pub-venue">I/ITSEC 2026</span>
+              <div class="pub-badges">
+                <span class="badge badge--author">공동저자</span>
+              </div>
+              <span class="pub-session">HPAE 2 · Multi-Modal Human State Sensing for Human-Machine Teaming</span>
+            </div>
+            <div class="pub-body">
+              <h3>Quantifying Pilot Proficiency and Cognitive Load Using Ocular Biomarkers in Simulated Multi-Threat Combat Scenarios</h3>
+              <p class="pub-summary">다중 위협 VR 모의 비행 환경에서 시선·생체 지표와 작전 텔레메트리(ACMI)를 연계해 조종사 숙련도와 인지 부하를 정량화한 연구.</p>
+              <p class="pub-authors">Younhyuck Chang, <strong>JaeSik Oh</strong>, Younhoe Song, Kyung Kook Mun, Byungdoo Lee, Younggun Lee, Seunghoon Yoo, Joonha Jang</p>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-meta">
+              <span class="pub-venue">I/ITSEC 2025</span>
+              <div class="pub-badges">
+                <span class="badge badge--author">공동저자</span>
+              </div>
+              <span class="pub-session">SIM 7 · Sim Tech Fusion · Paper No. 25376</span>
+            </div>
+            <div class="pub-body">
+              <h3><a href="https://iitsec.xcdacademy.com/index.cfm/item/56561" target="_blank" rel="noopener noreferrer">Simulator Environment Configuration for Integrated Threat Response and Evasive Maneuvers of Aircraft</a></h3>
+              <p class="pub-summary">고충실도 비행 시뮬레이터·전자전 위협 모델링·MR 환경을 통합한 항공기 복합위협 대응 및 회피 기동 훈련 시뮬레이터 구성 연구.</p>
+              <p class="pub-authors">Younhyuck Chang, Kiyoung Lee, <strong>JaeSik Oh</strong>, Younggun Lee, Seunghoon Yoo, Joonha Jang</p>
+              <div class="pub-actions">
+                <a class="pub-link" href="https://iitsec.xcdacademy.com/index.cfm/item/56561" target="_blank" rel="noopener noreferrer">I/ITSEC 공식 페이지 ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="pub-card">
+            <div class="pub-meta">
+              <span class="pub-venue">WSC 2026</span>
+              <div class="pub-badges">
+                <span class="badge badge--author">공동저자</span>
+              </div>
+              <span class="pub-session">Winter Simulation Conference · EW Survivability</span>
+            </div>
+            <div class="pub-body">
+              <h3>A Composite RF-Threat Framework with Two Dwell-Time-Normalized Metrics for Simulation-Based Electronic-Warfare Survivability Evaluation</h3>
+              <p class="pub-summary">전자전 시뮬레이션 생존성 평가에서 단일 지표가 만드는 왜곡을 해소하기 위해 체류시간 정규화 지표를 제안한 복합 RF 위협 평가 프레임워크.</p>
+              <p class="pub-authors">Younhyuck Chang, <strong>Jaesik Oh</strong>, Kyungkook Mun, Younhoe Song, Younggun Lee, Joonha Jang</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="rnd-block" aria-labelledby="rnd-heading">
+          <div class="rnd-block-head">
+            <h3 id="rnd-heading">국가 R&amp;D 수행 이력 (총 9건)</h3>
+            <span class="rnd-block-meta">IRIS 범부처통합연구지원시스템 등재 · 참여연구자</span>
+          </div>
+
+          <ul class="rnd-grid">
+            <li class="rnd-card">
+              <div class="rnd-card-top">
+                <span class="rnd-period">2024.07 – 2026.12</span>
+                <span class="rnd-org">모아소프트 <span class="badge badge--author">주관</span></span>
+              </div>
+              <p class="rnd-title">항공기 복합 위협 회피 방안 자동추천 시스템 개발</p>
+              <p class="rnd-desc">시뮬레이션 데이터 파이프라인·PostgreSQL 최적화, 다중 시점 분석 도구 및 XR 안내 화면 구현</p>
+            </li>
+
+            <li class="rnd-card">
+              <div class="rnd-card-top">
+                <span class="rnd-period">2022.07 – 2023.12</span>
+                <span class="rnd-org">한국전력기술 · 넥스트코어 <span class="badge badge--muted">공동</span></span>
+              </div>
+              <p class="rnd-title">ALARA 분석·평가 및 3D-BIM 기반 실감·몰입형 피폭선량 예측진단 통합시스템</p>
+              <p class="rnd-desc">3D·VR 기반 예측진단 환경과 관제 인프라 일원화를 위한 시스템 구조 및 연동 API 설계·개발</p>
+            </li>
+
+            <li class="rnd-card">
+              <div class="rnd-card-top">
+                <span class="rnd-period">2021.02 – 2024.04</span>
+                <span class="rnd-org">넥스트코어테크놀로지 <span class="badge badge--author">주관</span></span>
+              </div>
+              <p class="rnd-title">화력발전소 위치기반 작업자 안전사고 예방 및 대응 모니터링 시스템 개발</p>
+              <p class="rnd-desc">oneM2M 기반 작업자 위치 데이터 처리 프로그램, 저장 DB 설계 및 현장 안전 관제 웹 구축</p>
+            </li>
+
+            <li class="rnd-card">
+              <div class="rnd-card-top">
+                <span class="rnd-period">2020.12 – 2022.11</span>
+                <span class="rnd-org">넥스트코어테크놀로지 <span class="badge badge--author">주관</span></span>
+              </div>
+              <p class="rnd-title">중대 건설재해 감소를 위한 빅데이터 기계학습 기반 통합 안전관리 플랫폼</p>
+              <p class="rnd-desc">안전모·마스크·인원·모션 판별 ML 모델 추론 결과를 안전 관제에 연동하는 백엔드 API 서버 구성</p>
+            </li>
+          </ul>
+
+          <details class="rnd-more">
+            <summary>
+              <span class="summary-closed">이전 국가 R&amp;D 5건 더 보기 (2018–2021) ↓</span>
+              <span class="summary-open">접기 ↑</span>
+            </summary>
+            <ul class="rnd-grid">
+              <li class="rnd-card">
+                <div class="rnd-card-top">
+                  <span class="rnd-period">2019.06 – 2021.09</span>
+                  <span class="rnd-org">넥스트코어테크놀로지 <span class="badge badge--muted">주관</span></span>
+                </div>
+                <p class="rnd-title">인지형 IoT 게이트웨이 기반 스마트 제조공정관리 플랫폼</p>
+                <p class="rnd-desc">숫자 비전 인식 모델 연동 기반 제조공정(MES) 수기·엑셀 문서 자동화 프로세스 개발</p>
+              </li>
+
+              <li class="rnd-card">
+                <div class="rnd-card-top">
+                  <span class="rnd-period">2018.08 – 2019.12</span>
+                  <span class="rnd-org">넥스트코어테크놀로지 <span class="badge badge--muted">주관</span></span>
+                </div>
+                <p class="rnd-title">에너지효율 20% 향상을 위한 임베디드 리눅스 IoT 플랫폼 기반 BEMS 개발</p>
+                <p class="rnd-desc">계절·온도 조건별 대형 시설 공조기 전원 최적화 웹 시스템 구성 및 서버 프로세스 유지보수</p>
+              </li>
+
+              <li class="rnd-card">
+                <div class="rnd-card-top">
+                  <span class="rnd-period">2019.12 – 2021.03</span>
+                  <span class="rnd-org">넥스트코어테크놀로지 <span class="badge badge--muted">주관</span></span>
+                </div>
+                <p class="rnd-title">IoT 기기 및 엣지컴퓨팅을 이용한 양계농가 설비 모니터링 및 이상 진단 시스템</p>
+              </li>
+
+              <li class="rnd-card">
+                <div class="rnd-card-top">
+                  <span class="rnd-period">2019.01 – 2019.12</span>
+                  <span class="rnd-org">비제이파워 · 넥스트코어 <span class="badge badge--muted">공동</span></span>
+                </div>
+                <p class="rnd-title">발전성능을 갖는 플라스틱 신소재를 적용한 건물외장재 개발</p>
+              </li>
+
+              <li class="rnd-card">
+                <div class="rnd-card-top">
+                  <span class="rnd-period">2018.07 – 2019.05</span>
+                  <span class="rnd-org">넥스트코어테크놀로지 <span class="badge badge--muted">주관</span></span>
+                </div>
+                <p class="rnd-title">에너지수요 예측 형 스마트 BMS 플랫폼 기술개발</p>
+              </li>
+            </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW I WORK & AI ENGINEERING ==================== -->
+    <section id="principles" class="section section--subtle">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">04 / How I Work &amp; AI Leadership</p>
+            <h2 class="section-title">일하는 방식과 AI 시대의 시니어 관점</h2>
+            <p class="section-desc">코드를 빠르게 생성하는 것을 넘어, 도메인 이해·아키텍처 검증·팀 표준화로 이어지는 엔지니어링 원칙을 지킵니다.</p>
+          </div>
+        </div>
+
+        <div class="principles-grid">
+          <article class="principle-card">
+            <span class="principle-index">PRINCIPLE 01</span>
+            <h3>도메인을 이해해야 올바른 구조가 나옵니다</h3>
+            <p>
+              일반적인 요구사항만 던져 AI에게 설계를 맡겼을 때와, 현장의 도메인을 공부한 뒤 질문을 고쳐 재설계했을 때
+              시스템의 구조가 완전히 달라지는 것을 직접 체감했습니다. 핵심 알고리즘과 주요 구성요소는 반드시 직접 이해하고 검증합니다.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <span class="principle-index">PRINCIPLE 02</span>
+            <h3>설계부터 운영·증설까지 끝까지 보는 시야</h3>
+            <p>
+              단독으로 자료 조사·설계·구현·테스트·산출물까지 완주해 본 경험과 팀장·PL로 운영과 증설까지 책임져 본 경험이 있습니다.
+              덕분에 돌아가기만 하는 코드가 아니라 장애 대응과 확장을 견디는 아키텍처를 검토할 수 있습니다.
+            </p>
+          </article>
+
+          <article class="principle-card">
+            <span class="principle-index">PRINCIPLE 03</span>
+            <h3>AI를 팀의 개발 표준과 생산성 인프라로 만듭니다</h3>
+            <p>
+              GPT, Gemini, Claude를 넘나들며 코드 작성과 리뷰를 수행하되, 모델이 바뀌어도 일관된 품질을 유지하도록
+              공통 코딩·테스트 규칙을 단일 지침으로 관리합니다. 로컬 모델(Ollama) 서빙·파인튜닝과 팀 문서 표준화(MCP) 도구도 직접 구축해 적용합니다.
+            </p>
+          </article>
+        </div>
+
+        <div class="ai-strip">
+          <p>
+            <strong>실무 적용 중인 AI 워크플로우:</strong>
+            로컬 LLM(Ollama) 서빙·파인튜닝 및 Python API 검증 · 멀티 모델 공통 개발 지침(GPT · Gemini · Claude) ·
+            팀 프로젝트용 PDF→Markdown 표준화 및 MCP 변환 도구 구축
+          </p>
+          <div class="tag-row">
+            <span class="tag tag--accent">Local LLM · Fine-tuning</span>
+            <span class="tag">Multi-LLM Rules</span>
+            <span class="tag">MCP Server</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CAREER & EDUCATION ==================== -->
+    <section id="career" class="section">
+      <div class="wrap">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">05 / Experience &amp; Education</p>
+            <h2 class="section-title">경력 및 학력</h2>
+            <p class="section-desc">총 경력 약 8년 (2026년 12월 기준) · 현장에서 대규모 시스템을 구축하며 이론적 기반까지 함께 확장하고 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="career-grid">
+          <div class="timeline-list">
+            <article class="timeline-card">
+              <div class="timeline-head">
+                <h3>모아소프트 <span class="timeline-role">제품개발본부 선임</span></h3>
+                <span class="timeline-period">2025 – 현재</span>
+              </div>
+              <p>
+                항공기 복합위협 M&amp;S 과제의 데이터 파이프라인·DB 아키텍처 최적화, 다중 시점 분석 도구 및 XR 헤드셋 안내 화면을 개발하고 있습니다.
+                공군사관학교 연구진과 공동 연구를 수행해 I/ITSEC 2025·2026 및 WSC 2026 국제 논문 4편에 공저자로 참여했습니다.
+              </p>
+            </article>
+
+            <article class="timeline-card">
+              <div class="timeline-head">
+                <h3>넥스트코어테크놀로지 <span class="timeline-role">팀장</span></h3>
+                <span class="timeline-period">2018 – 2024</span>
+              </div>
+              <p>
+                통신·국방·공공·산업장비 분야의 통합 관제 및 대용량 트래픽 처리 시스템을 설계·구현했습니다.
+                초당 40~50만 건 트래픽 파이프라인(C NetFlow 파서 수정·HDFS 튜닝)부터 태국 IPTV 관제·지게차 CAN 관제의 개발 총괄(PL)까지 수행했습니다.
+              </p>
+            </article>
+          </div>
+
+          <aside class="edu-card">
+            <p class="section-kicker">Education &amp; Stack</p>
+            <h3>고려사이버대학교 소프트웨어공학과</h3>
+            <p class="edu-meta">재학 중 · 2025 – 현재</p>
+            <p>
+              현업에서 8년간 대규모 트래픽·관제·M&amp;S 시스템을 직접 설계하며 쌓은 실전 감각 위에,
+              소프트웨어 공학과 컴퓨터과학의 체계적인 이론을 병행해 깊이 있는 엔지니어로 확장하고 있습니다.
+            </p>
+            <div class="edu-divider">
+              <h4>주요 기술 영역</h4>
+              <div class="tag-row">
+                <span class="tag">Python</span>
+                <span class="tag">C / C++</span>
+                <span class="tag">Java · Spring Boot · JPA</span>
+                <span class="tag">Kafka</span>
+                <span class="tag">HDFS · Impala</span>
+                <span class="tag">PostgreSQL · MariaDB</span>
+                <span class="tag">Docker</span>
+                <span class="tag">CAN · SNMP · NetFlow</span>
+                <span class="tag">XR · Ollama · MCP</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="section" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <p class="section-kicker" style="color: #93c5fd;">06 / Contact</p>
+            <h2>함께 풀 복잡한 시스템 문제가 있다면 연락 주세요.</h2>
+            <p>
+              M&amp;S·실시간 데이터·XR 플랫폼, 대용량 관제 아키텍처, 또는 도메인을 빠르게 장악하고 끝까지 구현할 시니어 시스템·AI 엔지니어를 찾고 계시다면 언제든 환영합니다.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-on-dark" href="mailto:moving5254@gmail.com">moving5254@gmail.com</a>
+            <button class="btn btn-on-dark-ghost" type="button" data-copy-email="moving5254@gmail.com">주소 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>JaeSik Oh · Systems &amp; M&amp;S Engineer</span>
+      <div class="footer-links">
+        <a href="archive.html">전체 프로젝트 (17)</a>
+        <a href="#publications">국제 논문 (4)</a>
+        <a href="#top">맨 위로 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="assistant.js"></script>
+</body>
+</html>

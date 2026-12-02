@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Apache Kafka·PostgreSQL 기반 실시간 텔레메트리 파이프라인, 다중 시점 분석 도구 및 XR HMD 연동 사례">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="항공기 복합위협 시뮬레이션 &amp; XR 분석 플랫폼 · JaeSik Oh">
+  <meta property="og:description" content="실시간 텔레메트리 Kafka·PostgreSQL 파이프라인, 다중 시점 분석 및 XR HMD 연동 · 국제 M&amp;S 논문 4편">
+  <meta property="og:image" content="../assets/og-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>항공기 복합위협 시뮬레이션 &amp; XR 분석 플랫폼 · JaeSik Oh</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <script>
+    (function(){try{var t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);}else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-name">JaeSik Oh</span>
+        <span class="brand-role">오재식 · Systems &amp; M&amp;S Engineer</span>
+      </a>
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="../index.html#cases" aria-current="page">대표 사례</a>
+        <a href="../index.html#publications">논문·R&amp;D</a>
+        <a href="../index.html#career">경력·학력</a>
+        <a href="../archive.html">전체 프로젝트</a>
+        <a class="nav-cta" href="../index.html#contact">연락하기</a>
+        <button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="다크 모드로 전환">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span data-theme-label>다크</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="case-hero">
+      <div class="wrap">
+        <p class="breadcrumb"><a href="../index.html">홈</a> <span>/</span> <a href="../index.html#cases">대표 사례</a> <span>/</span> <span>01</span></p>
+        <div class="case-hero-grid">
+          <div>
+            <p class="case-eyebrow">방산 연구개발 M&amp;S · 진행 중 · 국제 논문 4편 연계</p>
+            <h1>항공기 복합위협 시뮬레이션 &amp; XR 분석 플랫폼</h1>
+            <p class="case-hero-lead">
+              비행 시뮬레이터와 복합위협 모델에서 실시간으로 생성되는 텔레메트리를 안정적으로 수집·최적화 저장하고,
+              연구자가 다중 시점으로 결과를 검증할 수 있는 분석 도구와 XR 헤드셋 실시간 안내 화면까지 하나의 파이프라인으로 설계·구현했습니다.
+            </p>
+          </div>
+          <dl class="meta-table">
+            <div><dt>참여 기간</dt><dd>2025년 – 현재 <span style="color: var(--ink-muted); font-weight: 400;">(과제 착수 2024.07)</span></dd></div>
+            <div><dt>담당 역할</dt><dd>인프라·DB 아키텍처 설계, 데이터 파이프라인, 분석 도구 &amp; XR 연동</dd></div>
+            <div><dt>기술 스택</dt><dd>Python · C++ · Apache Kafka · PostgreSQL · XR HMD</dd></div>
+            <div><dt>연구 성과</dt><dd>I/ITSEC 2025·2026 (3편), WSC 2026 공저</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="arch-section" aria-labelledby="arch-title">
+      <div class="wrap">
+        <div class="arch-frame">
+          <div class="arch-frame-head">
+            <strong id="arch-title">기술 스택 데이터 흐름 아키텍처 (Conceptual Stack Flow)</strong>
+            <span class="mono">Simulation Telemetry → Stream Bus → HW-Tuned DB → Analytics &amp; XR</span>
+          </div>
+          <svg viewBox="0 0 980 270" role="img" aria-label="시뮬레이터 텔레메트리 발생에서 Kafka 스트림 버퍼링, Python 및 C++ 처리 모듈, 하드웨어 사양에 최적화한 PostgreSQL 저장소, XR 헤드셋 안내 및 다중 시점 분석 도구까지의 전체 아키텍처 구성도">
+            <defs>
+              <marker id="sim-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                <path class="svg-marker" d="M 0 1.5 L 8.5 5 L 0 8.5 z"/>
+              </marker>
+            </defs>
+
+            <rect class="svg-group-box" x="14" y="22" width="172" height="226" rx="10" stroke-dasharray="4 4"/>
+            <text class="svg-muted" x="28" y="45" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">01 · Source Layer</text>
+
+            <rect class="svg-node" x="28" y="62" width="144" height="70" rx="8"/>
+            <text class="svg-title" x="100" y="90" text-anchor="middle" font-size="12.5" font-weight="700">Flight Simulator</text>
+            <text class="svg-muted" x="100" y="110" text-anchor="middle" font-size="10.5">비행 동역학 · 기동 상태</text>
+
+            <rect class="svg-node" x="28" y="150" width="144" height="78" rx="8"/>
+            <text class="svg-title" x="100" y="178" text-anchor="middle" font-size="12.5" font-weight="700">복합위협 · 시선</text>
+            <text class="svg-muted" x="100" y="198" text-anchor="middle" font-size="10.5">EW/RF 위협 · 시선 지표</text>
+            <text class="svg-muted" x="100" y="215" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5">Telemetry / PDU</text>
+
+            <line class="svg-edge" x1="172" y1="97" x2="218" y2="122" marker-end="url(#sim-arr)"/>
+            <line class="svg-edge" x1="172" y1="189" x2="218" y2="156" marker-end="url(#sim-arr)"/>
+
+            <rect class="svg-node" x="224" y="64" width="166" height="148" rx="10"/>
+            <text class="svg-muted" x="240" y="88" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">02 · Stream Bus</text>
+            <text class="svg-title" x="307" y="122" text-anchor="middle" font-size="14.5" font-weight="800">Apache Kafka</text>
+            <text class="svg-body" x="307" y="144" text-anchor="middle" font-size="11.2">실시간 이벤트 버퍼링</text>
+            <text class="svg-body" x="307" y="164" text-anchor="middle" font-size="11.2">시뮬레이션–저장 디커플링</text>
+            <rect class="svg-subbox" x="248" y="178" width="118" height="22" rx="5"/>
+            <text class="svg-muted" x="307" y="193" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5">Low-Latency Stream</text>
+
+            <line class="svg-edge" x1="390" y1="138" x2="430" y2="138" marker-end="url(#sim-arr)"/>
+
+            <rect class="svg-node-accent" x="436" y="22" width="236" height="226" rx="10"/>
+            <text class="svg-accent" x="454" y="45" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">03 · Core Processing &amp; DB</text>
+
+            <rect class="svg-subbox-accent" x="452" y="62" width="204" height="72" rx="8"/>
+            <text class="svg-title" x="554" y="88" text-anchor="middle" font-size="13" font-weight="700">Data Handler &amp; Writer</text>
+            <text class="svg-accent" x="554" y="108" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.2">Python · C++ 모듈</text>
+            <text class="svg-muted" x="554" y="125" text-anchor="middle" font-size="10">정규화 · 배치/비동기 적재</text>
+
+            <line class="svg-edge-accent" x1="554" y1="134" x2="554" y2="156" marker-end="url(#sim-arr)"/>
+
+            <rect class="svg-subbox-accent" x="452" y="162" width="204" height="72" rx="8"/>
+            <text class="svg-title-accent" x="554" y="188" text-anchor="middle" font-size="13.5" font-weight="800">PostgreSQL</text>
+            <text class="svg-body" x="554" y="207" text-anchor="middle" font-size="10.5">실행 장비 사양 맞춤 최적화</text>
+            <text class="svg-muted" x="554" y="223" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5">시계열 조회 · 스키마 튜닝</text>
+
+            <line class="svg-edge" x1="656" y1="92" x2="742" y2="92" marker-end="url(#sim-arr)"/>
+            <line class="svg-edge" x1="656" y1="198" x2="742" y2="198" marker-end="url(#sim-arr)"/>
+
+            <rect class="svg-node" x="748" y="34" width="216" height="96" rx="10"/>
+            <text class="svg-muted" x="766" y="58" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">04-A · Real-Time Immersive UI</text>
+            <text class="svg-title" x="766" y="83" font-size="13.5" font-weight="750">XR 헤드셋 안내 화면</text>
+            <text class="svg-body" x="766" y="103" font-size="11">실시간 계산 결과에 연동해</text>
+            <text class="svg-body" x="766" y="118" font-size="11">조종사 시야(HMD)에 안내 표출</text>
+
+            <rect class="svg-node" x="748" y="148" width="216" height="96" rx="10"/>
+            <text class="svg-muted" x="766" y="172" font-family="JetBrains Mono, monospace" font-size="9.8" font-weight="600">04-B · Post-Mission Analytics</text>
+            <text class="svg-title" x="766" y="197" font-size="13.5" font-weight="750">다중 시점 분석 도구</text>
+            <text class="svg-body" x="766" y="217" font-size="11">동일 시뮬레이션 결과를 여러 각도·</text>
+            <text class="svg-body" x="766" y="232" font-size="11">시간축으로 재현 및 연구 검증</text>
+          </svg>
+        </div>
+        <p class="arch-caption">* 보안 및 공개 범위를 준수해 실제 세부 망 구성 대신 핵심 기술 스택과 데이터 흐름 중심으로 재구성한 개념 아키텍처입니다.</p>
+      </div>
+    </section>
+
+    <section class="detail-body">
+      <div class="wrap">
+        <div class="detail-layout">
+          <article class="detail-article">
+            <section class="detail-block">
+              <h2><span class="num">01</span> 배경과 기술적 제약</h2>
+              <p>
+                항공기 복합위협 시뮬레이션 환경에서는 비행 동역학 상태, 전자전(EW)·지대공 위협 이벤트, 조종사 반응 데이터가
+                고빈도로 동시에 발생합니다. 이 데이터를 유실 없이 수집·저장하면서도, 실시간 훈련 중에는 XR 헤드셋(HMD) 시야에
+                지연 없이 안내 정보를 표출하고, 훈련 종료 후에는 연구진이 동일 시나리오를 다각도로 되짚어 볼 수 있어야 했습니다.
+              </p>
+              <p>
+                특히 클라우드처럼 무한정 리소스를 늘릴 수 있는 환경이 아니라 <strong>제한된 온프레미스 실행 장비의 CPU·메모리·디스크 사양</strong> 안에서
+                시뮬레이터 구동과 대량 데이터 쓰기·조회가 충돌하지 않도록 인프라와 저장 구조를 정밀하게 설계하는 것이 핵심 과제였습니다.
+              </p>
+            </section>
+
+            <section class="detail-block">
+              <h2><span class="num">02</span> 핵심 엔지니어링 판단</h2>
+              <div class="decision-list">
+                <div class="decision-item">
+                  <h3>Kafka 기반 수집–저장 계층 분리로 시뮬레이션 안정성 확보</h3>
+                  <p>
+                    시뮬레이터가 DB에 직접 쓰기 작업을 수행하면 저장 I/O 스파이크가 곧바로 시뮬레이션 프레임과 XR 반응성에 영향을 줍니다.
+                    중간에 Apache Kafka 스트림 버퍼를 두고 Python·C++ 처리 모듈이 비동기로 정규화·적재하도록 분리해 실시간 실행 안정성을 확보했습니다.
+                  </p>
+                </div>
+                <div class="decision-item">
+                  <h3>실행 장비 사양에 맞춘 PostgreSQL 스키마 및 시스템 최적화</h3>
+                  <p>
+                    시뮬레이션 실행 결과는 시간축 기반의 다중 시점 조회가 빈번합니다. 실행 장비의 하드웨어 자원과 쿼리 패턴을 함께 분석해
+                    테이블 구조와 저장·조회 경로를 최적화함으로써 사후 분석 시 지연 없이 데이터를 탐색할 수 있게 구성했습니다.
+                  </p>
+                </div>
+                <div class="decision-item">
+                  <h3>사후 분석 도구와 XR 안내 화면의 일관된 데이터 모델 연결</h3>
+                  <p>
+                    연구용 다중 시점 분석 도구와 조종사 시야의 XR 안내 화면이 서로 다른 해석을 하지 않도록 데이터 흐름을 단일화했습니다.
+                    화면 완성도를 검증할 때는 실제 렌더링 결과를 캡처해 시안과 픽셀·시인성 단위로 대조하며 다듬었습니다.
+                  </p>
+                </div>
+              </div>
+            </section>
+
+            <section class="detail-block">
+              <h2><span class="num">03</span> 실무 활용 및 국제 학술 성과</h2>
+              <p>
+                개발한 분석 도구는 단발성 데모에 그치지 않고, 실제 연구 과제의 시뮬레이션 결과를 반복 검토하고 지표의 타당성을 검증하는
+                핵심 작업 도구로 꾸준히 활용되었습니다.
+              </p>
+              <p>
+                이 과정에서 구축한 시뮬레이션 데이터 인프라·텔레메트리 통합·평가 데이터 처리 체계는 공군사관학교 연구진과의 공동 연구 기반이 되어,
+                <strong>I/ITSEC 2025·2026 발표 논문 3편</strong>과 <strong>WSC 2026 논문 1편</strong> 등 총 4편의 국제 M&amp;S 논문 공동저자로 이어졌습니다.
+              </p>
+            </section>
+          </article>
+
+          <aside class="detail-aside">
+            <div class="aside-card">
+              <h3>직접 담당한 범위</h3>
+              <ul class="aside-list">
+                <li>시뮬레이션 데이터 파이프라인 및 인프라 구조 설계</li>
+                <li>장비 사양에 맞춘 PostgreSQL 저장 구조 최적화</li>
+                <li>다중 시점 시뮬레이션 결과 분석 도구 개발</li>
+                <li>XR 헤드셋(HMD) 실시간 안내 화면 구현 및 검증</li>
+              </ul>
+            </div>
+
+            <div class="aside-card">
+              <h3>연계된 국제 논문</h3>
+              <ul class="aside-list">
+                <li><strong>I/ITSEC 2026</strong> · ECIT 5 (공동저자)</li>
+                <li><strong>I/ITSEC 2026</strong> · HPAE 2 (공동저자)</li>
+                <li><a href="https://iitsec.xcdacademy.com/index.cfm/item/56561" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline; text-underline-offset: 3px;"><strong>I/ITSEC 2025</strong> · SIM 7 (공동저자) ↗</a></li>
+                <li><strong>WSC 2026</strong> · EW Survivability (공동저자)</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+
+        <nav class="case-pager" aria-label="다른 사례로 이동">
+          <a class="btn btn-secondary" href="../index.html#cases">← 대표 사례 목록</a>
+          <div class="pager-links">
+            <a class="btn btn-secondary" href="traffic.html">다음 사례: 초당 40~50만 건 트래픽 관제 →</a>
+          </div>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <span>JaeSik Oh · Systems &amp; M&amp;S Engineer</span>
+      <div class="footer-links">
+        <a href="../index.html">홈</a>
+        <a href="../archive.html">전체 프로젝트</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js"></script>
+  <script src="../assistant.js"></script>
+</body>
+</html>
