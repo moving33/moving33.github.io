@@ -787,9 +787,16 @@ button:focus-visible {
 
 .section-desc {
   margin-top: 0.5rem;
-  max-width: 44rem;
+  max-width: 60rem;
   color: var(--ink-secondary);
   font-size: 0.96rem;
+  text-wrap: pretty;
+}
+
+@media (max-width: 900px) {
+  .desc-br {
+    display: none;
+  }
 }
 
 .section-link {
